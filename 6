@@ -1,0 +1,53 @@
+// 1) Работа с массивом имен
+const names = ["Илон", "Павел", "Джефф", "Евгений", "Билл"];
+
+// Добавляем 3 имени через prompt
+for (let i = 0; i < 3; i++) {
+    const name = prompt(`Введите имя ${i + 1}:`);
+    names.push(name);
+}
+
+console.log("Обновленный массив имен:", names);
+
+// 2) Работа с матрицей
+const matrix = [
+    [64, 362, 35, 786, 53],
+    [73, 87, 0, 80, 367],
+    [98, 457, 76, 21, 36],
+    [64, 1, 765, 534, 26],
+    [27, 852, 14, 98, 60]
+];
+
+let product = 1;
+let hasEvenIndexElements = false;
+
+// Проходим по всем элементам матрицы
+for (let i = 0; i < matrix.length; i++) {
+    for (let j = 0; j < matrix[i].length; j++) {
+        // Проверяем, что оба индекса четные
+        if (i % 2 === 0 && j % 2 === 0) {
+            product *= matrix[i][j];
+            hasEvenIndexElements = true;
+            console.log(`Элемент [${i}][${j}] = ${matrix[i][j]}`);
+        }
+    }
+}
+
+if (hasEvenIndexElements) {
+    console.log(`Произведение элементов с четными индексами: ${product}`);
+} else {
+    console.log("Нет элементов с четными индексами");
+}
+
+// Альтернативный вариант: только четные строки (индексы 0, 2, 4) и четные столбцы
+let altProduct = 1;
+console.log("\nАльтернативный подход (четные строки и столбцы):");
+
+for (let row = 0; row < matrix.length; row += 2) {
+    for (let col = 0; col < matrix[row].length; col += 2) {
+        altProduct *= matrix[row][col];
+        console.log(`Элемент [${row}][${col}] = ${matrix[row][col]}`);
+    }
+}
+
+console.log(`Произведение: ${altProduct}`);
